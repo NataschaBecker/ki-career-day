@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&display=swap');
+    body { margin: 0; background: #FFFFFF; }
+    a { color: #2C4BFF; text-decoration: none; }
+    a:hover { color: #16309E; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    @media (max-width: 1240px) {
+      nav[style*="padding: 22px 40px"] { padding: 14px 24px !important; gap: 12px !important; }
+      nav div[style*="gap: 22px"] { gap: 18px !important; flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch !important; min-width: 0 !important; flex: 1 1 auto !important; }
+      nav div[style*="gap: 22px"] a { flex-shrink: 0 !important; }
+      nav div[style*="gap: 22px"]::-webkit-scrollbar { display: none; }
+      [style*="minmax(240px, 1fr)); column-gap: 24px"] { grid-template-columns: 1fr 1fr !important; }
+    }
+    @media (max-width: 760px) {
+      [style*="padding: 10px 56px"] { padding: 8px 20px !important; gap: 10px !important; }
+      [style*="padding: 10px 56px"] > span { display: none !important; }
+      nav[style*="padding: 22px 40px"] { padding: 14px 20px !important; gap: 10px !important; }
+      nav div[style*="gap: 22px"] { gap: 16px !important; flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch !important; min-width: 0 !important; flex: 1 1 auto !important; }
+      nav div[style*="gap: 22px"] a { flex-shrink: 0 !important; }
+      nav div[style*="gap: 22px"]::-webkit-scrollbar { display: none; }
+      section[style*="56px"] { padding-left: 20px !important; padding-right: 20px !important; }
+      footer[style*="56px"] { padding-left: 20px !important; padding-right: 20px !important; }
+      div[style*="padding: 0 56px"] { padding-left: 20px !important; padding-right: 20px !important; }
+      form[style*="56px"] { padding-left: 20px !important; padding-right: 20px !important; }
+      [style*="grid-template-columns: 1fr 1fr"] { grid-template-columns: 1fr !important; }
+      [style*="grid-template-columns: 200px minmax(0, 1fr)"] { grid-template-columns: 1fr !important; }
+      [style*="grid-template-columns: 90px 1fr"] { grid-template-columns: 64px 1fr !important; }
+      [style*="grid-template-columns: 120px 1fr"] { grid-template-columns: 1fr !important; gap: 2px !important; }
+      [data-partner-more] { grid-template-columns: 1fr 1fr !important; gap: 12px !important; }
+      [style*="minmax(240px, 1fr)); column-gap: 24px"] { grid-template-columns: 1fr !important; }
+      footer div[style*="justify-content: space-between"] { flex-direction: column !important; align-items: flex-start !important; }
+    }
+    .field { width: 100%; padding: 12px 14px; border: 1px solid #D3D4CF; border-radius: 4px; font-family: 'Lato', Arial, sans-serif; font-size: 15px; color: #14161C; background: #fff; }
+    .field:focus { outline: 2px solid #2C4BFF; outline-offset: 1px; }
+    .opt { display: flex; align-items: flex-start; gap: 12px; padding: 16px; border: 1px solid #E7E7E2; border-radius: 6px; cursor: pointer; }
+  </style>
+
+  <script>
+    (function () {
+      function jump() {
+        if (location.hash !== '#anmeldung') return;
+        var el = document.getElementById('anmeldung');
+        if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.pageYOffset - 80);
+      }
+      window.addEventListener('load', function () { setTimeout(jump, 120); setTimeout(jump, 600); });
+      window.addEventListener('hashchange', jump);
+    })();
+  </script>
+</helmet>
+<div style="font-family: 'Lato', Arial, sans-serif; color: #14161C; overflow-x: hidden;">
+  <div style="background: #14161C; padding: 10px 56px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap;">
+    <span style="color: #A6A9B3; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;">In Kooperation mit</span>
+    <img src="assets/logo-gu-white.png" alt="Goethe-Universität Frankfurt" style="height: 24px; width: auto;">
+    <img src="assets/logo-careerservice-white.png" alt="Career Service Goethe-Universität" style="height: 22px; width: auto;">
+    <img src="assets/logo-unicareers-white.png" alt="uni.careers" style="height: 20px; width: auto;">
+  </div>
+  <nav style="position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 22px 40px; background: rgba(255,255,255,0.96); backdrop-filter: blur(6px); border-bottom: 1px solid #E7E7E2; flex-wrap: wrap;">
+    <a href="index.html" style="display: flex; align-items: baseline; gap: 8px; color: #14161C;">
+      <span style="font-weight: 900; font-size: 20px; letter-spacing: -0.01em;">KI Career Day</span>
+      <span style="font-weight: 700; font-size: 13px; color: #2C4BFF;">2027</span>
+    </a>
+    <div style="display: flex; align-items: center; gap: 22px; flex-wrap: wrap;">
+      <a href="index.html" style="color: #14161C; font-weight: 400; font-size: 15px;">Startseite</a>
+      <a href="Programm.html" style="color: #14161C; font-weight: 400; font-size: 15px;">Programm</a>
+      <a href="Fuer-Unternehmen.html" style="color: #14161C; font-weight: 400; font-size: 15px;">Für Unternehmen</a>
+      <a href="Fuer-Studierende.html" style="color: #14161C; font-weight: 400; font-size: 15px;">Für Studierende</a>
+      <a href="Anfahrt.html" style="color: #14161C; font-weight: 400; font-size: 15px;">Anfahrt</a>
+      <a href="Partner.html" style="background: #EDEEF3; color: #14161C; box-shadow: inset 0 0 0 1px #14161C; font-weight: 700; padding: 9px 16px; border-radius: 4px; font-size: 14px; white-space: nowrap;">Partner</a>
+      <a href="AI-Campus-Network.html" style="background: #C4232B; color: #fff; font-weight: 700; padding: 9px 16px; border-radius: 4px; font-size: 14px; white-space: nowrap;">AI campus network</a>
+      <a href="Buchung.html" style="background: #14161C; color: #fff; font-weight: 700; padding: 9px 16px; border-radius: 4px; font-size: 14px; white-space: nowrap;">Buchungsformular</a>
+    </div>
+  </nav>
+
+  <!-- PARTNER -->
+  <section data-screen-label="Partner" style="padding: 84px 56px 96px;">
+    <div style="max-width: 1180px; margin: 0 auto;">
+      <div style="font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: #2C4BFF; margin-bottom: 14px;">Partner</div>
+      <h1 style="font-size: clamp(32px, 4.2vw, 52px); font-weight: 900; margin: 0 0 16px; letter-spacing: -0.01em;">Die Enabler der Community.</h1>
+      <p style="font-size: 17px; line-height: 1.65; color: #4A4D57; max-width: 680px; margin: 0 0 44px;">Das AI Campus Network entsteht gemeinsam mit Partnern aus Wissenschaft, Wirtschaft und Technologie.</p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px;">
+        <div>
+          <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #6C707A; margin-bottom: 14px;">Founding Partner</div>
+          <a href="https://uni-careers.de" target="_blank" rel="noopener" style="height: 96px; background: #fff; border: 1px solid #E7E7E2; border-radius: 6px; display: flex; align-items: center; justify-content: center; padding: 0 28px;"><img src="assets/logo-unicareers.png" alt="uni.careers" style="max-height: 56px; max-width: 100%; width: auto;"></a>
+        </div>
+        <div>
+          <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #6C707A; margin-bottom: 14px;">Co-Veranstalterin | Start-up</div>
+          <a href="https://frankfurt-business.net/" target="_blank" rel="noopener" style="height: 96px; background: #fff; border: 1px solid #E7E7E2; border-radius: 6px; display: flex; align-items: center; justify-content: center; padding: 0 28px;"><img src="assets/logo-wirtschaftsfoerderung-frankfurt.png" alt="Wirtschaftsförderung Frankfurt" style="max-height: 76px; max-width: 100%; width: auto;"></a>
+        </div>
+        <div>
+          <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #6C707A; margin-bottom: 14px;">Health Partner</div>
+          <a href="https://www.tk.de/" target="_blank" rel="noopener" style="height: 96px; background: #fff; border: 1px solid #E7E7E2; border-radius: 6px; display: flex; align-items: center; justify-content: center; padding: 0 28px;"><img src="assets/logo-tk.png" alt="Techniker Krankenkasse – Die Techniker" style="max-height: 76px; max-width: 100%; width: auto;"></a>
+        </div>
+        <div>
+          <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #6C707A; margin-bottom: 14px;">Mobility Partner</div>
+          <div style="height: 96px; border: 1px dashed #D3D4CF; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #9A9CA6; font-size: 13px;">Logo folgt</div>
+        </div>
+      </div>
+      <div style="font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: #2C4BFF; margin: 48px 0 18px;">Weitere Partnerschaften</div>
+      <div data-partner-more style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px;">
+          <a href="https://www.frankfurt-main.ihk.de/" target="_blank" rel="noopener" style="height: 96px; background: #14161C; border: 1px solid #14161C; border-radius: 6px; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; text-decoration: none;">
+            <img src="assets/logo-ihk-mark.png" alt="IHK" style="height: 44px; width: auto; display: block; flex: 0 0 auto;">
+            <div style="color: #fff; line-height: 1.3; min-width: 0;"><span style="display: block; font-size: 11.5px; font-weight: 500;">Industrie- und Handelskammer</span><span style="display: block; font-size: 13px; font-weight: 700;">Frankfurt am Main</span></div>
+          </a>
+          <a href="https://www.commerzbank.de/" target="_blank" rel="noopener" style="height: 96px; background: #fff; border: 1px solid #E7E7E2; border-radius: 6px; display: flex; align-items: center; justify-content: center; padding: 0 24px;"><img src="assets/logo-partner-commerzbank.png" alt="Commerzbank" style="max-height: 60px; max-width: 100%; width: auto;"></a>
+          <a href="https://www.deka.de/" target="_blank" rel="noopener" style="height: 96px; background: #fff; border: 1px solid #E7E7E2; border-radius: 6px; display: flex; align-items: center; justify-content: center; padding: 0 24px;"><img src="assets/logo-partner-deka.png" alt="Deka" style="max-height: 64px; max-width: 100%; width: auto;"></a>
+          <a href="https://www.bcg.com/" target="_blank" rel="noopener" style="height: 96px; background: #fff; border: 1px solid #E7E7E2; border-radius: 6px; display: flex; align-items: center; justify-content: center; padding: 0 24px;"><img src="assets/logo-partner-bcg.png" alt="Boston Consulting Group (BCG)" style="max-height: 40px; max-width: 100%; width: auto;"></a>
+          <a href="https://www.mckinsey.com/" target="_blank" rel="noopener" style="height: 96px; background: #fff; border: 1px solid #E7E7E2; border-radius: 6px; display: flex; align-items: center; justify-content: center; padding: 0 24px;"><img src="assets/logo-partner-mckinsey.png" alt="McKinsey &amp; Company" style="max-height: 48px; max-width: 100%; width: auto;"></a>
+          <a href="https://www.rolandberger.com/" target="_blank" rel="noopener" style="height: 96px; background: #fff; border: 1px solid #E7E7E2; border-radius: 6px; display: flex; align-items: center; justify-content: center; padding: 0 24px;"><img src="assets/logo-partner-rolandberger.png" alt="Roland Berger" style="max-height: 52px; max-width: 100%; width: auto;"></a>
+          <a href="https://exxeta.com/" target="_blank" rel="noopener" style="height: 96px; background: #fff; border: 1px solid #E7E7E2; border-radius: 6px; display: flex; align-items: center; justify-content: center; padding: 0 24px;"><img src="assets/logo-partner-exxeta.png" alt="Exxeta" style="max-height: 30px; max-width: 100%; width: auto;"></a>
+          <a href="https://www.unibator.de/" target="_blank" rel="noopener" style="height: 96px; background: #fff; border: 1px solid #E7E7E2; border-radius: 6px; display: flex; align-items: center; justify-content: center; padding: 0 24px;"><img src="assets/logo-partner-unibator.png" alt="Unibator – Powered by Innovectis" style="max-height: 48px; max-width: 100%; width: auto;"></a>
+      </div>
+      <p style="font-size: 13px; color: #9A9CA6; margin: 20px 0 0;">Es werden ausschließlich bestätigte Partner gezeigt.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="background: #14161C; color: #fff; padding: 0 56px 28px;">
+    <div style="max-width: 1180px; margin: 0 auto; border-top: 1px solid #2A2D36; padding-top: 40px;">
+      <div style="display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; margin-bottom: 36px;">
+        <div>
+          <div style="font-weight: 900; font-size: 19px; margin-bottom: 12px;">KI Career Day 2027</div>
+          <p style="color: #A6A9B3; font-size: 14px; max-width: 300px;">16. November 2027 · Campus Westend, Goethe-Universität Frankfurt</p>
+        </div>
+        <div style="display: flex; gap: 48px; flex-wrap: wrap;">
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <span style="font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: #A6A9B3;">Seiten</span>
+            <a href="AI-Campus-Network.html" style="color: #fff;">AI campus network</a>
+            <a href="Programm.html" style="color: #fff;">Programm</a>
+            <a href="Fuer-Unternehmen.html" style="color: #fff;">Für Unternehmen</a>
+            <a href="Fuer-Studierende.html" style="color: #fff;">Für Studierende</a>
+            <a href="Anfahrt.html" style="color: #fff;">Anfahrt</a>
+            <a href="Partner.html" style="color: #fff;">Partner</a>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <span style="font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: #A6A9B3;">Kontakt</span>
+            <span style="color: #A6A9B3; font-size: 14px;">CAMPUSERVICE GmbH – Servicegesellschaft der Goethe-Universität Frankfurt am Main</span>
+            <span style="color: #A6A9B3; font-size: 14px;">Rossertstraße 2, 60323 Frankfurt am Main</span>
+            <a href="mailto:cc@uni-frankfurt.campuservice.de" style="color: #fff;">cc@uni-frankfurt.campuservice.de</a>
+            <span style="color: #A6A9B3; font-size: 14px;">T: +49 (0)69 – 71 58 57 – 121</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <span style="font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: #A6A9B3;">Rechtliches</span>
+            <a href="Impressum.html" style="color: #fff;">Impressum</a>
+            <a href="Datenschutz.html" style="color: #fff;">Datenschutz</a>
+            <a href="ki" style="color: #fff;">Daten und Fakten</a>
+          </div>
+        </div>
+      </div>
+      <div style="border-top: 1px solid #2A2D36; padding-top: 20px; font-size: 13px; color: #A6A9B3;">© 2026 | CAMPUSERVICE GmbH Servicegesellschaft der Goethe-Universität Frankfurt am Main</div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+</body>
+</html>
