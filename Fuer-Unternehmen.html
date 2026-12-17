@@ -14,6 +14,7 @@
     a { color: #2C4BFF; text-decoration: none; }
     a:hover { color: #16309E; }
     * { box-sizing: border-box; }
+    button, input, select, textarea { font-family: inherit; }
 
     @media (max-width: 1240px) {
       nav[style*="padding: 22px 40px"] { padding: 14px 24px !important; gap: 12px !important; }
@@ -41,8 +42,43 @@
       div[style*="height: 380px"] { height: 220px !important; }
       footer div[style*="justify-content: space-between"] { flex-direction: column !important; align-items: flex-start !important; }
     }
+  
+    /* ===== Mobile-Navigation (Burger) ===== */
+    .kc-burger { display: none; }
+    @media (max-width: 1200px) {
+      nav.kc-nav { padding: 14px 20px !important; flex-wrap: nowrap !important; gap: 12px !important; }
+      .kc-burger { display: inline-flex; flex-direction: column; justify-content: center; gap: 5px; width: 46px; height: 46px; border: 0; border-radius: 10px; background: #F1F2F5; cursor: pointer; padding: 0 13px; flex: 0 0 auto; -webkit-tap-highlight-color: transparent; }
+      .kc-burger span { display: block; height: 2px; background: #14161C; border-radius: 2px; transition: transform .25s ease, opacity .2s ease; }
+      nav.kc-nav .kc-links { display: none !important; }
+      nav.kc-nav.kc-open .kc-links { display: flex !important; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column !important; align-items: stretch !important; flex-wrap: nowrap !important; gap: 0 !important; background: #fff; border-bottom: 1px solid #E7E7E2; box-shadow: 0 24px 40px -24px rgba(20,22,28,0.35); padding: 6px 20px 22px; max-height: calc(100vh - 76px); overflow-y: auto !important; overflow-x: hidden !important; animation: kcDrop .22s ease; }
+      nav.kc-nav.kc-open .kc-links a { padding: 15px 2px !important; border-bottom: 1px solid #EDEEF3; font-size: 17px !important; }
+      nav.kc-nav.kc-open .kc-links a:nth-last-child(-n+3) { margin-top: 10px; border-bottom: 0; text-align: center; padding: 15px 16px !important; border-radius: 8px !important; font-size: 16px !important; }
+      nav.kc-nav.kc-open .kc-links a:nth-last-child(3) { margin-top: 18px; }
+      nav.kc-open .kc-burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+      nav.kc-open .kc-burger span:nth-child(2) { opacity: 0; }
+      nav.kc-open .kc-burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    }
+    @keyframes kcDrop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+  
+    .fu-glance { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: #E7E7E2; border: 1px solid #E7E7E2; border-radius: 8px; overflow: hidden; }
+    .fu-glance > div { background: #fff; display: flex; flex-direction: column; justify-content: center; }
+    @media (max-width: 900px) { .fu-glance { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 760px) { .fu-glance > div { padding: 22px 14px !important; } }
   </style>
   <script src="./image-slot.js"></script>
+
+  <script>
+    (function () {
+      if (window.__kcNav) return; window.__kcNav = true;
+      document.addEventListener('click', function (e) {
+        var t = e.target; if (!t || !t.closest) return;
+        var b = t.closest('.kc-burger');
+        if (b) { var n = b.closest('nav'); var o = n.classList.toggle('kc-open'); b.setAttribute('aria-expanded', o ? 'true' : 'false'); return; }
+        var l = t.closest('.kc-links a'); if (l) { var n2 = l.closest('nav'); if (n2) n2.classList.remove('kc-open'); }
+      });
+      window.addEventListener('resize', function () { if (window.innerWidth > 1200) { var n = document.querySelector('nav.kc-open'); if (n) n.classList.remove('kc-open'); } });
+    })();
+  </script>
 </helmet>
 <div style="font-family: 'Lato', Arial, sans-serif; color: #14161C; overflow-x: hidden;">
   <div style="background: #14161C; padding: 10px 56px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap;">
@@ -51,12 +87,13 @@
     <img src="assets/logo-careerservice-white.png" alt="Career Service Goethe-Universität" style="height: 22px; width: auto;" />
     <img src="assets/logo-unicareers-white.png" alt="uni.careers" style="height: 20px; width: auto;" />
   </div>
-  <nav style="position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 22px 40px; background: rgba(255,255,255,0.96); backdrop-filter: blur(6px); border-bottom: 1px solid #E7E7E2; flex-wrap: wrap;">
+  <nav class="kc-nav" style="position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 22px 40px; background: rgba(255,255,255,0.96); backdrop-filter: blur(6px); border-bottom: 1px solid #E7E7E2; flex-wrap: wrap;">
     <a href="index.html" style="display: flex; align-items: baseline; gap: 8px; color: #14161C;">
       <span style="font-weight: 900; font-size: 20px; letter-spacing: -0.01em;">KI Career Day</span>
       <span style="font-weight: 700; font-size: 13px; color: #2C4BFF;">2027</span>
     </a>
-    <div style="display: flex; align-items: center; gap: 22px; flex-wrap: wrap;">
+    <button class="kc-burger" type="button" aria-label="Menü" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="kc-links" style="display: flex; align-items: center; gap: 22px; flex-wrap: wrap;">
       <a href="index.html" style="color: #14161C; font-weight: 400; font-size: 15px;">Startseite</a>
       <a href="Programm.html" style="color: #14161C; font-weight: 400; font-size: 15px;">Programm</a>
       <a href="Fuer-Unternehmen.html" style="color: #2C4BFF; font-weight: 700; font-size: 15px;">Für Unternehmen</a>
@@ -117,16 +154,16 @@
   <section style="padding: 56px; background: #F7F7F5;">
     <div style="max-width: 1180px; margin: 0 auto;">
       <h2 style="font-size: 24px; font-weight: 900; margin-bottom: 28px;">Die Messe auf einen Blick</h2>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); background: #fff; border: 1px solid #E7E7E2; border-radius: 6px; overflow: hidden;">
-        <div style="padding: 28px 20px; border-right: 1px solid #E7E7E2; text-align: center;">
+      <div class="fu-glance">
+        <div style="padding: 28px 20px; text-align: center;">
           <div style="font-size: 32px; font-weight: 900;">42.000+</div>
           <div style="font-size: 13px; margin-top: 8px; color: #4A4D57;">erreichte Studierende &amp; Absolvent:innen</div>
         </div>
-        <div style="padding: 28px 20px; border-right: 1px solid #E7E7E2; text-align: center;">
+        <div style="padding: 28px 20px; text-align: center;">
           <div style="font-size: 32px; font-weight: 900;">25–45</div>
           <div style="font-size: 13px; margin-top: 8px; color: #4A4D57;">innovative Unternehmen</div>
         </div>
-        <div style="padding: 28px 20px; border-right: 1px solid #E7E7E2; text-align: center;">
+        <div style="padding: 28px 20px; text-align: center;">
           <div style="font-size: 18px; font-weight: 700;">Networking &amp; Recruiting</div>
         </div>
         <div style="padding: 28px 20px; text-align: center;">
@@ -157,9 +194,9 @@
         </div>
       </div>
       <div style="border: 1px solid #E7E7E2; border-radius: 6px; overflow: hidden;">
-        <div style="padding: 18px 24px; border-bottom: 1px solid #E7E7E2; display: flex; justify-content: space-between;"><span>Großer Standplatz (8 m²)</span><span style="font-weight: 700;">1.250 €</span></div>
-        <div style="padding: 18px 24px; border-bottom: 1px solid #E7E7E2; display: flex; justify-content: space-between;"><span>Anzeige in der Messebroschüre</span><span style="font-weight: 700;">590 €</span></div>
-        <div style="padding: 18px 24px; display: flex; justify-content: space-between;"><span>Vortrag im Bühnenprogramm (45 Min.)</span><span style="font-weight: 700;">490 €</span></div>
+        <div style="padding: 18px 24px; border-bottom: 1px solid #E7E7E2; display: flex; justify-content: space-between; gap: 16px;"><span>Großer Standplatz (8 m²)</span><span style="font-weight: 700; white-space: nowrap;">1.250 €</span></div>
+        <div style="padding: 18px 24px; border-bottom: 1px solid #E7E7E2; display: flex; justify-content: space-between; gap: 16px;"><span>Anzeige in der Messebroschüre</span><span style="font-weight: 700; white-space: nowrap;">590 €</span></div>
+        <div style="padding: 18px 24px; display: flex; justify-content: space-between; gap: 16px;"><span>Vortrag im Bühnenprogramm (45 Min.)</span><span style="font-weight: 700; white-space: nowrap;">490 €</span></div>
       </div>
       <div style="text-align: center; margin-top: 40px;">
         <a href="Buchung.html" style="background: #2C4BFF; color: #fff; font-weight: 700; padding: 17px 38px; display: inline-block; border-radius: 4px; font-size: 17px;">Jetzt Standplatz sichern!</a>

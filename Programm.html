@@ -14,6 +14,7 @@
     a { color: #2C4BFF; text-decoration: none; }
     a:hover { color: #16309E; }
     * { box-sizing: border-box; }
+    button, input, select, textarea { font-family: inherit; }
 
     @media (max-width: 1240px) {
       nav[style*="padding: 22px 40px"] { padding: 14px 24px !important; gap: 12px !important; }
@@ -41,7 +42,91 @@
       div[style*="height: 380px"] { height: 220px !important; }
       footer div[style*="justify-content: space-between"] { flex-direction: column !important; align-items: flex-start !important; }
     }
+  
+    /* ===== Mobile-Navigation (Burger) ===== */
+    .kc-burger { display: none; }
+    @media (max-width: 1200px) {
+      nav.kc-nav { padding: 14px 20px !important; flex-wrap: nowrap !important; gap: 12px !important; }
+      .kc-burger { display: inline-flex; flex-direction: column; justify-content: center; gap: 5px; width: 46px; height: 46px; border: 0; border-radius: 10px; background: #F1F2F5; cursor: pointer; padding: 0 13px; flex: 0 0 auto; -webkit-tap-highlight-color: transparent; }
+      .kc-burger span { display: block; height: 2px; background: #14161C; border-radius: 2px; transition: transform .25s ease, opacity .2s ease; }
+      nav.kc-nav .kc-links { display: none !important; }
+      nav.kc-nav.kc-open .kc-links { display: flex !important; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column !important; align-items: stretch !important; flex-wrap: nowrap !important; gap: 0 !important; background: #fff; border-bottom: 1px solid #E7E7E2; box-shadow: 0 24px 40px -24px rgba(20,22,28,0.35); padding: 6px 20px 22px; max-height: calc(100vh - 76px); overflow-y: auto !important; overflow-x: hidden !important; animation: kcDrop .22s ease; }
+      nav.kc-nav.kc-open .kc-links a { padding: 15px 2px !important; border-bottom: 1px solid #EDEEF3; font-size: 17px !important; }
+      nav.kc-nav.kc-open .kc-links a:nth-last-child(-n+3) { margin-top: 10px; border-bottom: 0; text-align: center; padding: 15px 16px !important; border-radius: 8px !important; font-size: 16px !important; }
+      nav.kc-nav.kc-open .kc-links a:nth-last-child(3) { margin-top: 18px; }
+      nav.kc-open .kc-burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+      nav.kc-open .kc-burger span:nth-child(2) { opacity: 0; }
+      nav.kc-open .kc-burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    }
+    @keyframes kcDrop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+  
+    /* ===== Programmseite (Messe) ===== */
+    .pg-in { max-width: 1180px; margin: 0 auto; }
+    .pg-hero { padding: 72px 56px 56px; background: linear-gradient(180deg, #F7F7F4 0%, #FFFFFF 100%); border-bottom: 1px solid #E7E7E2; }
+    .pg-eyebrow { font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.12em; color: #2C4BFF; margin-bottom: 14px; }
+    .pg-h1 { font-size: clamp(32px, 5vw, 60px); font-weight: 900; line-height: 1.05; letter-spacing: -0.015em; margin: 0 0 18px; max-width: 760px; text-wrap: balance; }
+    .pg-lead { font-size: 18px; line-height: 1.6; color: #4A4D57; max-width: 720px; margin: 0 0 36px; }
+    .pg-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: #E7E7E2; border: 1px solid #E7E7E2; border-radius: 10px; overflow: hidden; max-width: 980px; }
+    .pg-facts > div { background: #fff; padding: 18px 22px; }
+    .pg-facts span { display: block; font-size: 11px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; color: #7A7D87; margin-bottom: 6px; }
+    .pg-facts b { font-size: 16px; font-weight: 700; color: #14161C; line-height: 1.4; }
+    .pg-body { padding: 48px 56px 96px; }
+    .pg-note { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 18px; align-items: center; padding: 20px 22px; border-radius: 10px; background: #EEF1FF; border: 1px solid #C9D2FF; color: #14161C; text-decoration: none; margin-bottom: 32px; transition: border-color .2s ease, box-shadow .2s ease; }
+    .pg-note:hover { color: #14161C; border-color: #2C4BFF; box-shadow: 0 10px 28px -16px rgba(44,75,255,0.5); }
+    .pg-note-ic { width: 34px; height: 34px; border-radius: 50%; background: #2C4BFF; color: #fff; font-weight: 900; font-size: 17px; font-family: Georgia, serif; font-style: italic; display: flex; align-items: center; justify-content: center; }
+    .pg-note-tx { font-size: 15.5px; line-height: 1.55; color: #33364A; }
+    .pg-note-tx b { color: #14161C; }
+    .pg-note-go { font-size: 14px; font-weight: 700; color: #fff; background: #2C4BFF; padding: 10px 16px; border-radius: 999px; white-space: nowrap; }
+    .pg-card { border: 1px solid #E7E7E2; border-radius: 12px; padding: 40px; background: #fff; box-shadow: 0 1px 2px rgba(20,22,28,0.04), 0 12px 32px -18px rgba(20,22,28,0.18); }
+    .pg-chip { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; padding: 6px 11px; border-radius: 999px; background: #EDEEF3; color: #6C707A; margin-bottom: 16px; }
+    .pg-chip i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; display: block; }
+    .pg-card h2 { font-size: clamp(22px, 2.6vw, 30px); font-weight: 900; line-height: 1.2; margin: 0 0 12px; max-width: 760px; }
+    .pg-card > p { font-size: 16px; line-height: 1.65; color: #4A4D57; margin: 0 0 30px; max-width: 720px; }
+    .pg-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .pg-grid > div { border-top: 2px solid #2C4BFF; padding-top: 16px; }
+    .pg-n { font-size: 12px; font-weight: 900; color: #2C4BFF; letter-spacing: 0.1em; margin-bottom: 8px; }
+    .pg-grid h3 { font-size: 18px; font-weight: 900; margin: 0 0 6px; }
+    .pg-grid p { font-size: 15px; line-height: 1.6; color: #4A4D57; margin: 0; }
+    .pg-journey { margin-top: 44px; }
+    .pg-journey-h { font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: #7A7D87; margin-bottom: 14px; }
+    .pg-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+    .pg-steps a { display: block; padding: 16px 16px 18px; border: 1px solid #E7E7E2; border-radius: 10px; background: #fff; color: #14161C; text-decoration: none; transition: border-color .2s ease; }
+    .pg-steps a:hover { border-color: #2C4BFF; color: #14161C; }
+    .pg-steps b { display: block; font-size: 18px; font-weight: 900; }
+    .pg-steps span { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; color: #6C707A; margin-top: 4px; text-transform: uppercase; }
+    .pg-steps em { display: inline-block; margin-top: 10px; font-style: normal; font-size: 10px; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; background: #E8ECFF; color: #2C4BFF; white-space: nowrap; }
+    .pg-steps a.is-here { background: #2C4BFF; border-color: #2C4BFF; color: #fff; }
+    .pg-steps a.is-here span { color: #D6DEFF; }
+    .pg-steps a.is-here em { background: rgba(255,255,255,0.18); color: #fff; }
+    @media (max-width: 900px) {
+      .pg-facts { grid-template-columns: minmax(0, 1fr); }
+      .pg-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+      .pg-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pg-steps a.is-here { grid-column: 1 / -1; }
+      .pg-note { grid-template-columns: auto minmax(0, 1fr); }
+      .pg-note-go { grid-column: 1 / -1; justify-self: start; }
+    }
+    @media (max-width: 760px) {
+      .pg-hero { padding: 44px 20px 36px; }
+      .pg-body { padding: 32px 20px 72px; }
+      .pg-lead { font-size: 16.5px; }
+      .pg-card { padding: 26px 22px; }
+      .pg-note { padding: 18px; gap: 14px; }
+    }
   </style>
+
+  <script>
+    (function () {
+      if (window.__kcNav) return; window.__kcNav = true;
+      document.addEventListener('click', function (e) {
+        var t = e.target; if (!t || !t.closest) return;
+        var b = t.closest('.kc-burger');
+        if (b) { var n = b.closest('nav'); var o = n.classList.toggle('kc-open'); b.setAttribute('aria-expanded', o ? 'true' : 'false'); return; }
+        var l = t.closest('.kc-links a'); if (l) { var n2 = l.closest('nav'); if (n2) n2.classList.remove('kc-open'); }
+      });
+      window.addEventListener('resize', function () { if (window.innerWidth > 1200) { var n = document.querySelector('nav.kc-open'); if (n) n.classList.remove('kc-open'); } });
+    })();
+  </script>
 </helmet>
 <div style="font-family: 'Lato', Arial, sans-serif; color: #14161C; overflow-x: hidden;">
   <div style="background: #14161C; padding: 10px 56px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap;">
@@ -50,12 +135,13 @@
     <img src="assets/logo-careerservice-white.png" alt="Career Service Goethe-Universität" style="height: 22px; width: auto;" />
     <img src="assets/logo-unicareers-white.png" alt="uni.careers" style="height: 20px; width: auto;" />
   </div>
-  <nav style="position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 22px 40px; background: rgba(255,255,255,0.96); backdrop-filter: blur(6px); border-bottom: 1px solid #E7E7E2; flex-wrap: wrap;">
+  <nav class="kc-nav" style="position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 22px 40px; background: rgba(255,255,255,0.96); backdrop-filter: blur(6px); border-bottom: 1px solid #E7E7E2; flex-wrap: wrap;">
     <a href="index.html" style="display: flex; align-items: baseline; gap: 8px; color: #14161C;">
       <span style="font-weight: 900; font-size: 20px; letter-spacing: -0.01em;">KI Career Day</span>
       <span style="font-weight: 700; font-size: 13px; color: #2C4BFF;">2027</span>
     </a>
-    <div style="display: flex; align-items: center; gap: 22px; flex-wrap: wrap;">
+    <button class="kc-burger" type="button" aria-label="Menü" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="kc-links" style="display: flex; align-items: center; gap: 22px; flex-wrap: wrap;">
       <a href="index.html" style="color: #14161C; font-weight: 400; font-size: 15px;">Startseite</a>
       <a href="Programm.html" style="color: #2C4BFF; font-weight: 700; font-size: 15px;">Programm</a>
       <a href="Fuer-Unternehmen.html" style="color: #14161C; font-weight: 400; font-size: 15px;">Für Unternehmen</a>
@@ -67,18 +153,48 @@
     </div>
   </nav>
 
-  <section style="padding: 64px 56px 8px;">
-    <div style="max-width: 900px; margin: 0 auto 0 max(0px, calc((100% - 1180px) / 2));">
-      <div style="font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.12em; color: #2C4BFF; margin-bottom: 12px;">16. November 2027 · Campus Westend</div>
-      <h1 style="font-size: 40px; font-weight: 900; margin: 0 0 16px;">Programm</h1>
-      <p style="font-size: 16px; color: #4A4D57; line-height: 1.6;">Ein Tag voller Fachvorträge, Networking und direktem Austausch mit Unternehmen, die KI aktiv einsetzen.</p>
+  <section class="pg-hero">
+    <div class="pg-in">
+      <div class="pg-eyebrow">KI Career Day 2027 · Die Messe</div>
+      <h1 class="pg-h1">Programm der Messe am 16.&nbsp;November&nbsp;2027</h1>
+      <p class="pg-lead">Hier entsteht der Ablauf für den KI Career Day – die Karrieremesse auf dem Campus Westend. Einen Tag lang treffen Studierende und Absolvent:innen auf Unternehmen, die KI aktiv einsetzen.</p>
+      <div class="pg-facts">
+        <div><span>Datum</span><b>Dienstag, 16. November 2027</b></div>
+        <div><span>Ort</span><b>Campus Westend, Goethe-Universität Frankfurt</b></div>
+        <div><span>Format</span><b>Karrieremesse · Fachvorträge · Networking</b></div>
+      </div>
     </div>
   </section>
 
-  <section style="padding: 40px 56px 100px;">
-    <div style="max-width: 700px; margin: 0 auto 0 max(0px, calc((100% - 1180px) / 2)); text-align: center; padding: 56px 32px; border: 1px solid #E7E7E2; border-radius: 8px;">
-      <div style="font-size: 22px; font-weight: 900; margin-bottom: 10px;">Programm folgt in Kürze</div>
-      <p style="font-size: 15px; color: #4A4D57; line-height: 1.6;">Der detaillierte Ablaufplan für den 16. November 2027 wird aktuell erarbeitet und hier rechtzeitig vor der Veranstaltung veröffentlicht.</p>
+  <section class="pg-body">
+    <div class="pg-in">
+      <a class="pg-note" href="AI-Campus-Network.html#programm-11-februar">
+        <div class="pg-note-ic" aria-hidden="true">i</div>
+        <div class="pg-note-tx"><b>Wichtig: Diese Seite zeigt nur das Programm der Messe am 16. November.</b> Die vier Abende des AI Campus Network haben ein eigenes Programm. Das Programm für den 11. Februar (AI IN ACTION) ist bereits online.</div>
+        <div class="pg-note-go">Zum Programm 11. Februar <span>→</span></div>
+      </a>
+
+      <div class="pg-card">
+        <div class="pg-chip"><i></i>Messe-Programm folgt</div>
+        <h2>Der detaillierte Ablauf für den 16. November wird gerade erarbeitet.</h2>
+        <p>Wir veröffentlichen das Messe-Programm rechtzeitig vor der Veranstaltung an dieser Stelle. Das erwartet dich am KI Career Day:</p>
+        <div class="pg-grid">
+          <div><div class="pg-n">01</div><h3>Fachvorträge</h3><p>Impulse zu KI in Unternehmen, Forschung und Arbeitswelt.</p></div>
+          <div><div class="pg-n">02</div><h3>Messestände</h3><p>Unternehmen, die KI einsetzen, stellen sich und ihre Einstiegsmöglichkeiten vor.</p></div>
+          <div><div class="pg-n">03</div><h3>Networking</h3><p>Direkter Austausch mit Recruiter:innen, Fachleuten und der KI-Community.</p></div>
+        </div>
+      </div>
+
+      <div class="pg-journey">
+        <div class="pg-journey-h">Der Weg zur Messe: das AI Campus Network 2027</div>
+        <div class="pg-steps">
+          <a href="AI-Campus-Network.html#programm-11-februar" class="is-live"><b>11. Feb</b><span>AI in Action</span><em>Programm online</em></a>
+          <a href="AI-Campus-Network.html#abend-2"><b>22. Apr</b><span>AI at Work</span></a>
+          <a href="AI-Campus-Network.html#abend-3"><b>17. Jun</b><span>Build with AI</span></a>
+          <a href="AI-Campus-Network.html#abend-4"><b>14. Okt</b><span>Road to KI Career Day</span></a>
+          <a href="Programm.html" class="is-here"><b>16. Nov</b><span>KI Career Day · Messe</span><em>Diese Seite</em></a>
+        </div>
+      </div>
     </div>
   </section>
 

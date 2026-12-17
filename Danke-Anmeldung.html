@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&display=swap');
+    body { margin: 0; background: #FFFFFF; }
+    a { color: #2C4BFF; text-decoration: none; }
+    a:hover { color: #16309E; }
+    * { box-sizing: border-box; }
+    button, input, select, textarea { font-family: inherit; }
+
+    @media (max-width: 1240px) {
+      nav[style*="padding: 22px 40px"] { padding: 14px 24px !important; gap: 12px !important; }
+      nav div[style*="gap: 22px"] { gap: 18px !important; flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch !important; min-width: 0 !important; flex: 1 1 auto !important; }
+      nav div[style*="gap: 22px"] a { flex-shrink: 0 !important; }
+      nav div[style*="gap: 22px"]::-webkit-scrollbar { display: none; }
+    }
+    @media (max-width: 760px) {
+      [style*="padding: 10px 56px"] { padding: 8px 20px !important; gap: 10px !important; }
+      [style*="padding: 10px 56px"] > span { display: none !important; }
+      nav[style*="padding: 22px 40px"] { padding: 14px 20px !important; gap: 10px !important; }
+      nav div[style*="gap: 22px"] { gap: 16px !important; flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch !important; min-width: 0 !important; flex: 1 1 auto !important; }
+      nav div[style*="gap: 22px"] a { flex-shrink: 0 !important; }
+      nav div[style*="gap: 22px"]::-webkit-scrollbar { display: none; }
+      section[style*="56px"] { padding-left: 20px !important; padding-right: 20px !important; }
+      footer[style*="56px"] { padding-left: 20px !important; padding-right: 20px !important; }
+      div[style*="padding: 0 56px"] { padding-left: 20px !important; padding-right: 20px !important; }
+      form[style*="56px"] { padding-left: 20px !important; padding-right: 20px !important; }
+      [style*="grid-template-columns: 1fr 1fr"] { grid-template-columns: 1fr !important; }
+      [style*="grid-template-columns: 1.1fr 1fr"] { grid-template-columns: 1fr !important; }
+      section[style*="height: 680px"] { height: 460px !important; }
+      section[style*="height: 440px"], section[style*="height: 420px"] { height: 340px !important; }
+      div[style*="top: 40px; right: 56px"] { position: static !important; margin: 16px 20px 0 !important; justify-content: flex-start !important; flex-wrap: wrap !important; gap: 14px !important; }
+      div[style*="top: 40px; right: 56px"] img { height: 26px !important; }
+      div[style*="height: 380px"] { height: 220px !important; }
+      footer div[style*="justify-content: space-between"] { flex-direction: column !important; align-items: flex-start !important; }
+    }
+  
+    /* ===== Mobile-Navigation (Burger) ===== */
+    .kc-burger { display: none; }
+    @media (max-width: 1200px) {
+      nav.kc-nav { padding: 14px 20px !important; flex-wrap: nowrap !important; gap: 12px !important; }
+      .kc-burger { display: inline-flex; flex-direction: column; justify-content: center; gap: 5px; width: 46px; height: 46px; border: 0; border-radius: 10px; background: #F1F2F5; cursor: pointer; padding: 0 13px; flex: 0 0 auto; -webkit-tap-highlight-color: transparent; }
+      .kc-burger span { display: block; height: 2px; background: #14161C; border-radius: 2px; transition: transform .25s ease, opacity .2s ease; }
+      nav.kc-nav .kc-links { display: none !important; }
+      nav.kc-nav.kc-open .kc-links { display: flex !important; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column !important; align-items: stretch !important; flex-wrap: nowrap !important; gap: 0 !important; background: #fff; border-bottom: 1px solid #E7E7E2; box-shadow: 0 24px 40px -24px rgba(20,22,28,0.35); padding: 6px 20px 22px; max-height: calc(100vh - 76px); overflow-y: auto !important; overflow-x: hidden !important; animation: kcDrop .22s ease; }
+      nav.kc-nav.kc-open .kc-links a { padding: 15px 2px !important; border-bottom: 1px solid #EDEEF3; font-size: 17px !important; }
+      nav.kc-nav.kc-open .kc-links a:nth-last-child(-n+3) { margin-top: 10px; border-bottom: 0; text-align: center; padding: 15px 16px !important; border-radius: 8px !important; font-size: 16px !important; }
+      nav.kc-nav.kc-open .kc-links a:nth-last-child(3) { margin-top: 18px; }
+      nav.kc-open .kc-burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+      nav.kc-open .kc-burger span:nth-child(2) { opacity: 0; }
+      nav.kc-open .kc-burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    }
+    @keyframes kcDrop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+  
+  
+    /* ===== Danke-Seite ===== */
+    .dk { padding: 88px 56px 112px; background: radial-gradient(90% 70% at 50% 0%, #EEF1FF 0%, rgba(238,241,255,0) 70%), #F7F7F4; border-bottom: 1px solid #E7E7E2; }
+    .dk-card { max-width: 720px; margin: 0 auto; background: #fff; border: 1px solid #E7E7E2; border-radius: 14px; padding: 52px 52px 44px; box-shadow: 0 1px 2px rgba(20,22,28,0.04), 0 24px 48px -28px rgba(20,22,28,0.3); text-align: center; }
+    .dk-ic { width: 64px; height: 64px; border-radius: 50%; background: #2C4BFF; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; box-shadow: 0 0 0 10px #E8ECFF; animation: dkPop .6s cubic-bezier(.2,.9,.3,1.3) both; }
+    @keyframes dkPop { from { transform: scale(0.6); opacity: 0; } to { transform: none; opacity: 1; } }
+    .dk-eyebrow { font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em; color: #2C4BFF; margin-bottom: 12px; }
+    .dk-h1 { font-size: clamp(28px, 4vw, 42px); font-weight: 900; line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 18px; text-wrap: balance; }
+    .dk-lead { font-size: 18px; line-height: 1.6; color: #33364A; margin: 0 auto 10px; max-width: 560px; }
+    .dk-txt { font-size: 16px; line-height: 1.6; color: #4A4D57; margin: 0 auto 30px; max-width: 560px; }
+    .dk-ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 28px; }
+    .dk-btn { display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; padding: 14px 24px; border-radius: 6px; text-decoration: none; }
+    .dk-btn--blue { background: #2C4BFF; color: #fff; }
+    .dk-btn--blue:hover { background: #1F3BE0; color: #fff; }
+    .dk-btn--line { color: #14161C; box-shadow: inset 0 0 0 1px #D3D4CF; }
+    .dk-btn--line:hover { color: #14161C; box-shadow: inset 0 0 0 1px #14161C; }
+    .dk-small { font-size: 13.5px; line-height: 1.6; color: #7A7D87; margin: 0; padding-top: 22px; border-top: 1px solid #EDEEF3; }
+    @media (max-width: 760px) {
+      .dk { padding: 40px 16px 64px; }
+      .dk-card { padding: 36px 22px 30px; }
+      .dk-lead { font-size: 16.5px; }
+      .dk-btn { width: 100%; }
+    }
+  </style>
+
+  <script>
+    (function () {
+      if (window.__kcNav) return; window.__kcNav = true;
+      document.addEventListener('click', function (e) {
+        var t = e.target; if (!t || !t.closest) return;
+        var b = t.closest('.kc-burger');
+        if (b) { var n = b.closest('nav'); var o = n.classList.toggle('kc-open'); b.setAttribute('aria-expanded', o ? 'true' : 'false'); return; }
+        var l = t.closest('.kc-links a'); if (l) { var n2 = l.closest('nav'); if (n2) n2.classList.remove('kc-open'); }
+      });
+      window.addEventListener('resize', function () { if (window.innerWidth > 1200) { var n = document.querySelector('nav.kc-open'); if (n) n.classList.remove('kc-open'); } });
+    })();
+  </script>
+</helmet>
+<div style="font-family: 'Lato', Arial, sans-serif; color: #14161C; overflow-x: hidden;">
+  <div style="background: #14161C; padding: 10px 56px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap;">
+    <span style="color: #A6A9B3; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;">In Kooperation mit</span>
+    <img src="assets/logo-gu-white.png" alt="Goethe-Universität Frankfurt" style="height: 24px; width: auto;" />
+    <img src="assets/logo-careerservice-white.png" alt="Career Service Goethe-Universität" style="height: 22px; width: auto;" />
+    <img src="assets/logo-unicareers-white.png" alt="uni.careers" style="height: 20px; width: auto;" />
+  </div>
+  <nav class="kc-nav" style="position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 22px 40px; background: rgba(255,255,255,0.96); backdrop-filter: blur(6px); border-bottom: 1px solid #E7E7E2; flex-wrap: wrap;">
+    <a href="index.html" style="display: flex; align-items: baseline; gap: 8px; color: #14161C;">
+      <span style="font-weight: 900; font-size: 20px; letter-spacing: -0.01em;">KI Career Day</span>
+      <span style="font-weight: 700; font-size: 13px; color: #2C4BFF;">2027</span>
+    </a>
+    <button class="kc-burger" type="button" aria-label="Menü" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="kc-links" style="display: flex; align-items: center; gap: 22px; flex-wrap: wrap;">
+      <a href="index.html" style="color: #14161C; font-weight: 400; font-size: 15px;">Startseite</a>
+      <a href="Programm.html" style="color: #14161C; font-weight: 400; font-size: 15px;">Programm</a>
+      <a href="Fuer-Unternehmen.html" style="color: #14161C; font-weight: 400; font-size: 15px;">Für Unternehmen</a>
+      <a href="Fuer-Studierende.html" style="color: #14161C; font-weight: 400; font-size: 15px;">Für Studierende</a>
+      <a href="Anfahrt.html" style="color: #14161C; font-weight: 400; font-size: 15px;">Anfahrt</a>
+      <a href="Partner.html" style="background: #EDEEF3; color: #14161C; font-weight: 700; padding: 9px 16px; border-radius: 4px; font-size: 14px; white-space: nowrap;">Partner</a>
+      <a href="AI-Campus-Network.html" style="background: #C4232B; color: #fff; font-weight: 700; padding: 9px 16px; border-radius: 4px; font-size: 14px; white-space: nowrap;">AI campus network</a>
+      <a href="Buchung.html" style="background: #14161C; color: #fff; font-weight: 700; padding: 9px 16px; border-radius: 4px; font-size: 14px; white-space: nowrap;">Buchungsformular</a>
+    </div>
+  </nav>
+
+  <section class="dk">
+    <div class="dk-card">
+      <div class="dk-ic" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <div class="dk-eyebrow">AI Campus Network 2027</div>
+      <h1 class="dk-h1">Vielen Dank für deine Anmeldung!</h1>
+      <p class="dk-lead">Deine Anmeldung ist bei uns eingegangen. Wir prüfen deine Angaben und schicken dir in Kürze eine Bestätigung per E-Mail.</p>
+      <p class="dk-txt">Danach halten wir dich regelmäßig über Neuigkeiten, Speaker und das Programm der Abende auf dem Laufenden.</p>
+      <div class="dk-ctas">
+        <a href="AI-Campus-Network.html#programm-11-februar" class="dk-btn dk-btn--blue">Programm 11. Februar ansehen</a>
+        <a href="index.html" class="dk-btn dk-btn--line">Zur Startseite</a>
+      </div>
+      <p class="dk-small">Keine E-Mail bekommen? Schau bitte auch in deinen Spam-Ordner oder schreib uns an <a href="mailto:cc@uni-frankfurt.campusservice.de" style="white-space: nowrap;">cc@uni-frankfurt.campusservice.de</a>.</p>
+    </div>
+  </section>
+
+  <footer style="background: #14161C; color: #fff; padding: 40px 56px 24px;">
+    <div style="max-width: 1180px; margin: 0 auto; font-size: 13px; color: #A6A9B3; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+      <span>© 2026 | CAMPUSERVICE GmbH Servicegesellschaft der Goethe-Universität Frankfurt am Main</span>
+      <div style="display: flex; gap: 20px;">
+        <a href="index.html" style="color: #fff;">Startseite</a>
+        <a href="Impressum.html" style="color: #fff;">Impressum</a>
+        <a href="Datenschutz.html" style="color: #fff;">Datenschutz</a>
+            <a href="ki" style="color: #fff;">Daten und Fakten</a>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}</script>
+</body>
+</html>
