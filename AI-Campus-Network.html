@@ -224,8 +224,6 @@
     [data-partner-more] > a:hover { border-color: #D3D4CF; box-shadow: 0 12px 26px -16px rgba(20,22,28,0.3); transform: translateY(-2px); }
     [data-partner-more] > a img { display: block; }
     @media (max-width: 1100px) {
-      [data-partner-more] > a[href*="ihk"] > div { display: none !important; }
-      [data-partner-more] > a[href*="ihk"] > img { height: 50px !important; }
     }
     @media (max-width: 760px) {
       [data-partner-more] > a { padding: 0 14px !important; height: 84px !important; }
@@ -269,6 +267,16 @@
     .acn-flake { display: inline-block; vertical-align: -3px; margin-right: 9px; animation: acnSpin 9s linear infinite; }
     @keyframes acnSpin { to { transform: rotate(360deg); } }
     @media (prefers-reduced-motion: reduce) { .acn-flake { animation: none !important; } }
+  
+    .acn-venue { display: flex; align-items: center; gap: 10px; margin: -14px 0 30px; color: #E4E6EE; font-size: 16px; line-height: 1.45; }
+    .acn-venue b { color: #fff; font-weight: 700; }
+    .jr-venue { font-size: 13px; color: #A6A9B3; margin-top: 10px; line-height: 1.4; }
+    @media (max-width: 760px) { .acn-venue { font-size: 15px; align-items: flex-start; margin-top: -8px; } .acn-venue svg { margin-top: 3px; } }
+  
+    /* IHK: Logo groß genug, dass die Schrift lesbar bleibt */
+    @media (max-width: 760px) {
+      [data-partner-more] > a.ihk-tile { flex: 0 0 100% !important; height: 96px !important; padding: 0 24px !important; }
+    }
   </style>
 
   <script>
@@ -487,6 +495,7 @@
       <div class="acn-eyebrow">AI Campus Network · Frankfurt · 2027</div>
       <h1 class="acn-h1">KI kennt keine Saison. Unser Netzwerk auch nicht.</h1>
       <p class="acn-lead">Vier Abende auf dem Campus. Zwölf Speaker. Wissenschaft. Unternehmen. Builder. Eine Community für das KI-Zeitalter.</p>
+      <p class="acn-venue"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9FB0FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto;"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b>Veranstaltungsort:</b> Goethe-Universität Frankfurt · Campus Westend · Casinogebäude</span></p>
 
       <div class="acn-dates">
         <a href="#programm-11-februar" class="is-next"><b>11. FEB</b><span>AI in Action</span><em>Programm online</em></a>
@@ -538,7 +547,8 @@
     <div style="max-width: 1180px; margin: 0 auto;">
       <div style="font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: #2C4BFF; margin-bottom: 14px;">Die Journey 2027</div>
       <h2 style="font-size: clamp(28px, 3.4vw, 42px); font-weight: 900; margin: 0 0 16px; letter-spacing: -0.01em;">Vier Abende. Ein Ziel.</h2>
-      <p style="font-size: 17px; line-height: 1.65; color: #4A4D57; max-width: 680px; margin: 0 0 48px;">Die vier Abende bauen inhaltlich aufeinander auf und führen zum großen Abschluss des Jahres: dem KI Career Day am 16. November 2027.</p>
+      <p style="font-size: 17px; line-height: 1.65; color: #4A4D57; max-width: 680px; margin: 0 0 16px;">Die vier Abende bauen inhaltlich aufeinander auf und führen zum großen Abschluss des Jahres: dem KI Career Day am 16. November 2027.</p>
+      <p style="display: flex; align-items: center; gap: 10px; font-size: 16px; color: #14161C; margin: 0 0 44px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2C4BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto;"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b>Veranstaltungsort:</b> Goethe-Universität Frankfurt · Campus Westend · Casinogebäude</span></p>
 
       <div style="display: flex; flex-direction: column; gap: 20px;">
 
@@ -547,6 +557,7 @@
             <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #A6A9B3; text-transform: uppercase;">Donnerstag</div>
             <div style="font-size: 30px; font-weight: 900; line-height: 1.1; margin-top: 8px;">11. Februar</div>
             <div style="font-size: 15px; color: #A6A9B3; margin-top: 2px;">2027 · 16:00 Uhr</div>
+            <div class="jr-venue">Casinogebäude<br>Campus Westend</div>
           </div>
           <div style="padding: 32px;">
             <h3 style="font-size: 26px; font-weight: 900; margin: 0 0 6px; letter-spacing: 0.01em;">AI IN ACTION</h3>
@@ -564,7 +575,7 @@
                 </div>
                 <div class="jr-row" style="display: grid; grid-template-columns: 120px 1fr; gap: 20px; padding: 12px 0; border-top: 1px solid #E7E7E2;">
                   <div style="color: #2C4BFF; font-weight: 900; font-size: 15px; white-space: nowrap;">16:20–16:30</div>
-                  <div style="color: #4A4D57; font-size: 15px;">Opening · Begrüßung durch die Moderatorin und Grußwort der Wirtschaftsförderung</div>
+                  <div style="color: #4A4D57; font-size: 15px;">Opening · Begrüßung durch die Moderatorin und Grußwort der Wirtschaftsförderung Frankfurt</div>
                 </div>
                 <div class="jr-row" style="display: grid; grid-template-columns: 120px 1fr; gap: 20px; padding: 12px 0; border-top: 1px solid #E7E7E2;">
                   <div style="color: #2C4BFF; font-weight: 900; font-size: 15px; white-space: nowrap;">16:30–17:00</div>
@@ -612,6 +623,7 @@
             <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #A6A9B3; text-transform: uppercase;">Donnerstag</div>
             <div style="font-size: 30px; font-weight: 900; line-height: 1.1; margin-top: 8px;">22. April</div>
             <div style="font-size: 15px; color: #A6A9B3; margin-top: 2px;">2027 · 16:00 Uhr</div>
+            <div class="jr-venue">Casinogebäude<br>Campus Westend</div>
           </div>
           <div style="padding: 32px;">
             <h3 style="font-size: 26px; font-weight: 900; margin: 0 0 6px; letter-spacing: 0.01em;">AI AT WORK</h3>
@@ -629,6 +641,7 @@
             <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #A6A9B3; text-transform: uppercase;">Donnerstag</div>
             <div style="font-size: 30px; font-weight: 900; line-height: 1.1; margin-top: 8px;">17. Juni</div>
             <div style="font-size: 15px; color: #A6A9B3; margin-top: 2px;">2027 · 16:00 Uhr</div>
+            <div class="jr-venue">Casinogebäude<br>Campus Westend</div>
           </div>
           <div style="padding: 32px;">
             <h3 style="font-size: 26px; font-weight: 900; margin: 0 0 6px; letter-spacing: 0.01em;">BUILD WITH AI</h3>
@@ -646,6 +659,7 @@
             <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #A6A9B3; text-transform: uppercase;">Donnerstag</div>
             <div style="font-size: 30px; font-weight: 900; line-height: 1.1; margin-top: 8px;">14. Oktober</div>
             <div style="font-size: 15px; color: #A6A9B3; margin-top: 2px;">2027 · 16:00 Uhr</div>
+            <div class="jr-venue">Casinogebäude<br>Campus Westend</div>
           </div>
           <div style="padding: 32px;">
             <h3 style="font-size: 26px; font-weight: 900; margin: 0 0 6px; letter-spacing: 0.01em;">THE ROAD TO AI CAREER DAY</h3>
@@ -789,10 +803,7 @@
       </div>
       <div style="font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: #2C4BFF; margin: 48px 0 18px;">Weitere Partnerschaften</div>
       <div data-partner-more style="display: flex; flex-wrap: wrap; justify-content: center; gap: 24px;">
-          <a href="https://www.frankfurt-main.ihk.de/" target="_blank" rel="noopener" style="height: 96px; background: #002F6C; border: 1px solid #002F6C; border-radius: 6px; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; text-decoration: none;">
-            <img src="assets/logo-ihk-mark.png" alt="IHK" style="height: 44px; width: auto; display: block; flex: 0 0 auto;">
-            <div style="color: #fff; line-height: 1.3; min-width: 0;"><span style="display: block; font-size: 11.5px; font-weight: 500;">Industrie- und Handelskammer</span><span style="display: block; font-size: 13px; font-weight: 700;">Frankfurt am Main</span></div>
-          </a>
+          <a href="https://www.frankfurt-main.ihk.de/" target="_blank" rel="noopener" class="ihk-tile" style="height: 96px; background: #fff; border: 1px solid #E7E7E2; border-radius: 6px; display: flex; align-items: center; justify-content: center; padding: 0 10px;"><img src="assets/logo-partner-ihk.png" alt="IHK Frankfurt am Main" style="width: 100%; max-width: 300px; height: auto; max-height: 66px; object-fit: contain;"></a>
           <a href="https://exxeta.com/" target="_blank" rel="noopener" style="height: 96px; background: #fff; border: 1px solid #E7E7E2; border-radius: 6px; display: flex; align-items: center; justify-content: center; padding: 0 24px;"><img src="assets/logo-partner-exxeta.png" alt="Exxeta" style="width: min(140px, 85%); height: auto; max-height: 60px;"></a>
           <a href="https://www.commerzbank.de/" target="_blank" rel="noopener" style="height: 96px; background: #fff; border: 1px solid #E7E7E2; border-radius: 6px; display: flex; align-items: center; justify-content: center; padding: 0 24px;"><img src="assets/logo-partner-commerzbank.png" alt="Commerzbank" style="width: min(88px, 85%); height: auto; max-height: 60px;"></a>
           <a href="https://www.deka.de/" target="_blank" rel="noopener" style="height: 96px; background: #fff; border: 1px solid #E7E7E2; border-radius: 6px; display: flex; align-items: center; justify-content: center; padding: 0 24px;"><img src="assets/logo-partner-deka.png" alt="Deka" style="width: min(60px, 85%); height: auto; max-height: 60px;"></a>
